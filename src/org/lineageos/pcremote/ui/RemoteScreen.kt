@@ -27,7 +27,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DesktopWindows
@@ -88,6 +87,7 @@ import org.lineageos.pcremote.server.RemoteNative
 import org.lineageos.pcremote.server.RemoteSettings
 import org.lineageos.pcremote.server.RemoteState
 import org.lineageos.pcremote.server.ServerStatus
+import org.lineageos.pcui.scroll.desktopVerticalScroll
 
 private const val MIN_PASSWORD = 6
 private const val ADDRESS_REFRESH_MS = 5000L
@@ -155,7 +155,7 @@ fun RemoteScreen(onBack: () -> Unit) {
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             val isWide = maxWidth >= TWO_COLUMN_WIDTH
             Column(
-                Modifier.widthIn(max = PAGE_MAX_WIDTH).fillMaxWidth().verticalScroll(rememberScrollState())
+                Modifier.widthIn(max = PAGE_MAX_WIDTH).fillMaxWidth().desktopVerticalScroll(rememberScrollState())
                     .padding(start = PAGE_PADDING, end = PAGE_PADDING, bottom = PAGE_PADDING, top = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
